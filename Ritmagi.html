@@ -11746,7 +11746,7 @@ X.register({ id:'linepath', group:'think', icon:'〰️', color:'linear-gradient
    ========================================================= */
 (() => {
 'use strict';
-const APP_VERSION = '3.4';
+const APP_VERSION = '3.5';
 const REPO = 'mickego/RitMagisk';
 const L = (...a) => (window.__gx && window.__gx.L) ? window.__gx.L(...a) : a[0];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -11784,10 +11784,15 @@ const T = {
   github: () => '🌐 ' + L('Visa på GitHub','Show on GitHub','Vis på GitHub','Näytä GitHubissa','Auf GitHub ansehen','Ver en GitHub','Voir sur GitHub'),
   again: () => '🔁 ' + L('Sök igen','Check again','Søk igjen','Tarkista uudelleen','Erneut prüfen','Buscar de nuevo','Revérifier'),
   auto: () => L('Sök automatiskt en gång per dag','Check automatically once a day','Søk automatisk én gang om dagen','Tarkista automaattisesti kerran päivässä','Einmal täglich automatisch prüfen','Buscar automáticamente una vez al día','Vérifier automatiquement une fois par jour'),
-  apkHelp: () => L('Webbläsaren laddar ner filen. Öppna den när den är klar och tryck <b>Uppdatera</b>. Första gången frågar Android om webbläsaren får installera appar – svara ja. Dina teckningar och inställningar finns kvar.','The browser downloads the file. Open it when it is done and tap <b>Update</b>. The first time, Android asks whether the browser may install apps – say yes. Your drawings and settings are kept.','Nettleseren laster ned filen. Åpne den når den er ferdig og trykk <b>Oppdater</b>. Første gang spør Android om nettleseren får installere apper – svar ja. Tegningene og innstillingene dine blir værende.','Selain lataa tiedoston. Avaa se, kun lataus on valmis, ja paina <b>Päivitä</b>. Ensimmäisellä kerralla Android kysyy, saako selain asentaa sovelluksia – vastaa kyllä. Piirroksesi ja asetuksesi säilyvät.','Der Browser lädt die Datei herunter. Öffne sie danach und tippe auf <b>Aktualisieren</b>. Beim ersten Mal fragt Android, ob der Browser Apps installieren darf – sag ja. Zeichnungen und Einstellungen bleiben erhalten.','El navegador descarga el archivo. Ábrelo cuando termine y toca <b>Actualizar</b>. La primera vez Android pregunta si el navegador puede instalar apps: di que sí. Tus dibujos y ajustes se conservan.','Le navigateur télécharge le fichier. Ouvre-le une fois terminé et touche <b>Mettre à jour</b>. La première fois, Android demande si le navigateur peut installer des applis – réponds oui. Tes dessins et réglages sont conservés.'),
+  apkHelp: () => L('Appen hämtar filen och öppnar installationen när den är klar – tryck <b>Uppdatera</b>. Dina teckningar och inställningar finns kvar.','The app downloads the file and opens the installer when it is done – tap <b>Update</b>. Your drawings and settings are kept.','Appen laster ned filen og åpner installasjonen når den er ferdig – trykk <b>Oppdater</b>. Tegningene og innstillingene dine blir værende.','Sovellus lataa tiedoston ja avaa asennuksen, kun lataus on valmis – paina <b>Päivitä</b>. Piirroksesi ja asetuksesi säilyvät.','Die App lädt die Datei und öffnet danach die Installation – tippe auf <b>Aktualisieren</b>. Zeichnungen und Einstellungen bleiben erhalten.','La app descarga el archivo y abre la instalación al terminar: toca <b>Actualizar</b>. Tus dibujos y ajustes se conservan.','L\'appli télécharge le fichier et ouvre l\'installation à la fin – touche <b>Mettre à jour</b>. Tes dessins et réglages sont conservés.'),
   htmlHelp: () => L('Ersätt din gamla Ritmagi.html med den nya filen. Teckningar och inställningar sparas i webbläsaren och finns kvar om filen öppnas på samma sätt som förut.','Replace your old Ritmagi.html with the new file. Drawings and settings are stored in the browser and are kept if the file is opened the same way as before.','Erstatt den gamle Ritmagi.html med den nye filen. Tegninger og innstillinger lagres i nettleseren og blir værende hvis filen åpnes på samme måte som før.','Korvaa vanha Ritmagi.html uudella tiedostolla. Piirrokset ja asetukset tallentuvat selaimeen ja säilyvät, kun tiedosto avataan samalla tavalla kuin ennen.','Ersetze deine alte Ritmagi.html durch die neue Datei. Zeichnungen und Einstellungen liegen im Browser und bleiben erhalten, wenn die Datei wie bisher geöffnet wird.','Sustituye tu antiguo Ritmagi.html por el nuevo. Los dibujos y ajustes se guardan en el navegador y se conservan si abres el archivo igual que antes.','Remplace ton ancien Ritmagi.html par le nouveau fichier. Les dessins et réglages sont stockés dans le navigateur et restent si le fichier est ouvert de la même façon.'),
   toastNew: v => '🔄 ' + L('Ritmagi','Ritmagi','Ritmagi','Ritmagi','Ritmagi','Ritmagi','Ritmagi') + ' ' + v + ' ' + L('finns – ✨ Mer → Uppdatering','is out – ✨ More → Update','er ute – ✨ Mer → Oppdatering','on julkaistu – ✨ Lisää → Päivitys','ist da – ✨ Mehr → Update','ya está – ✨ Más → Actualización','est sortie – ✨ Plus → Mise à jour'),
-  published: () => L('Publicerad','Published','Publisert','Julkaistu','Veröffentlicht','Publicada','Publiée')
+  published: () => L('Publicerad','Published','Publisert','Julkaistu','Veröffentlicht','Publicada','Publiée'),
+  dlBusy: () => L('Hämtar…','Downloading…','Laster ned…','Ladataan…','Wird geladen…','Descargando…','Téléchargement…'),
+  dlDone: () => L('Nedladdningen är klar','Download finished','Nedlastingen er ferdig','Lataus valmis','Download fertig','Descarga completa','Téléchargement terminé'),
+  dlFail: () => L('Det gick inte att hämta eller öppna filen. Prova knappen Visa på GitHub.','Could not download or open the file. Try the Show on GitHub button.','Kunne ikke laste ned eller åpne filen. Prøv knappen Vis på GitHub.','Tiedostoa ei voitu ladata tai avata. Kokeile Näytä GitHubissa -painiketta.','Datei konnte nicht geladen oder geöffnet werden. Versuche „Auf GitHub ansehen“.','No se pudo descargar ni abrir el archivo. Prueba con Ver en GitHub.','Impossible de télécharger ou d\'ouvrir le fichier. Essaie Voir sur GitHub.'),
+  install: () => L('Installera nu','Install now','Installer nå','Asenna nyt','Jetzt installieren','Instalar ahora','Installer maintenant'),
+  installHelp: () => L('Första gången frågar Android om Ritmagi får installera appar – tryck Inställningar, slå på Tillåt och gå tillbaka. Tryck sedan Uppdatera.','The first time, Android asks whether Ritmagi may install apps – tap Settings, switch on Allow and go back. Then tap Update.','Første gang spør Android om Ritmagi får installere apper – trykk Innstillinger, slå på Tillat og gå tilbake. Trykk så Oppdater.','Ensimmäisellä kerralla Android kysyy, saako Ritmagi asentaa sovelluksia – paina Asetukset, salli ja palaa. Paina sitten Päivitä.','Beim ersten Mal fragt Android, ob Ritmagi Apps installieren darf – tippe auf Einstellungen, erlaube es und gehe zurück. Dann auf Aktualisieren tippen.','La primera vez Android pregunta si Ritmagi puede instalar apps: toca Ajustes, activa Permitir y vuelve. Luego toca Actualizar.','La première fois, Android demande si Ritmagi peut installer des applis – touche Paramètres, active Autoriser et reviens. Puis touche Mettre à jour.')
 };
 // enkel markdown → html för versionsnoterna
 function md(s){
@@ -11810,9 +11815,41 @@ async function fetchLatest(){
 }
 const modal = h => { if (typeof openModal === 'function') openModal(`<h2>${T.title()}</h2>` + h); };
 function setBadge(on){ const b = document.getElementById('btnMore'); if (b) b.classList.toggle('upd', !!on); }
-function download(url){
-  // i appen öppnas länken i webbläsaren (appen skickar vidare alla http-länkar), i webbläsaren i en ny flik
+function openExternal(url){
+  const B = window.AndroidBridge;
+  if (B && B.openUrl){ try { B.openUrl(url); return; } catch(_){} }
   if (isApp()) location.href = url; else window.open(url, '_blank', 'noopener');
+}
+let dlTimer = 0;
+function download(url, name){
+  const B = window.AndroidBridge;
+  // i appen: hämta med Androids nedladdare och starta installationen när filen är klar
+  if (B && B.download && /\.apk$/i.test(name || url)){
+    let id = -1; try { id = +B.download(url, name || 'Ritmagi.apk'); } catch(_){}
+    if (id >= 0){ LS('ritmagi_upd_dl', String(id)); progress(id); return; }
+  }
+  openExternal(url);
+}
+function progress(id){
+  const B = window.AndroidBridge, box = document.getElementById('updProg');
+  if (!box) return;
+  box.hidden = false;
+  clearInterval(dlTimer);
+  dlTimer = setInterval(() => {
+    let st = '0,0,0'; try { st = B.downloadStatus(id); } catch(_){}
+    const [s, so, tot] = String(st).split(',').map(Number);
+    const pct = tot > 0 ? Math.round(so / tot * 100) : 0;
+    if (s === 8){ // klar
+      clearInterval(dlTimer);
+      box.innerHTML = `<b>✅ ${T.dlDone()}</b><div class="upd-btns"><button class="main" id="updInstall">📲 ${T.install()}</button></div><p class="small">${T.installHelp()}</p>`;
+      const go = () => { let ok = false; try { ok = B.installDownload(id); } catch(_){} if (!ok && typeof toast === 'function') toast(T.dlFail()); };
+      document.getElementById('updInstall').onclick = go; go();
+    } else if (s === 16 || s < 0){
+      clearInterval(dlTimer); box.innerHTML = `<b>⚠️ ${T.dlFail()}</b>`;
+    } else {
+      box.innerHTML = `<b>⏬ ${T.dlBusy()} ${pct ? pct + ' %' : ''}</b><div style="height:10px;border-radius:6px;background:#eee;margin-top:6px;overflow:hidden"><div style="height:100%;width:${pct}%;background:var(--mint,#29d65a)"></div></div>`;
+    }
+  }, 700);
 }
 let busy = false;
 async function check(manual){
@@ -11832,22 +11869,22 @@ async function check(manual){
   let btns = '';
   if (newer){
     const first = isApp() ? apk : html, second = isApp() ? html : apk;
-    if (first) btns += `<button class="main" data-url="${esc(first.browser_download_url)}">${first === apk ? T.getApk() : T.getHtml()}</button>`;
-    if (second) btns += `<button data-url="${esc(second.browser_download_url)}">${second === apk ? T.getApk() : T.getHtml()}</button>`;
+    if (first) btns += `<button class="main" data-name="${esc(first.name)}" data-url="${esc(first.browser_download_url)}">${first === apk ? T.getApk() : T.getHtml()}</button>`;
+    if (second) btns += `<button data-name="${esc(second.name)}" data-url="${esc(second.browser_download_url)}">${second === apk ? T.getApk() : T.getHtml()}</button>`;
   }
   btns += `<button id="updGh">${T.github()}</button>`;
   modal(`<div class="upd-ver"><span>${T.yours()}: ${APP_VERSION}</span><span class="${newer ? 'new' : ''}">${T.latest()}: ${esc(latest.replace(/^v/i, ''))}</span>${when ? `<span>${T.published()} ${esc(when)}</span>` : ''}</div>
     <p style="font-weight:800">${newer ? T.newAvail(esc(latest.replace(/^v/i, ''))) : T.upToDate()}</p>
     ${rel.body ? `<div class="upd-box"><b>${esc(rel.name || latest)}</b>${md(rel.body)}</div>` : ''}
     ${newer ? `<p class="small">${isApp() ? T.apkHelp() : T.htmlHelp()}</p>` : ''}
-    <div class="upd-btns">${btns}</div>${autoRow()}`);
-  document.querySelectorAll('#modalBody [data-url]').forEach(b => b.onclick = () => download(b.dataset.url));
+    <div class="upd-btns">${btns}</div><div id="updProg" class="upd-box" hidden></div>${autoRow()}`);
+  document.querySelectorAll('#modalBody [data-url]').forEach(b => b.onclick = () => download(b.dataset.url, b.dataset.name));
   bindCommon(rel.html_url || `https://github.com/${REPO}/releases`);
 }
 const autoOn = () => LS('ritmagi_upd_auto') !== '0';
 const autoRow = () => `<label class="check" style="margin-top:12px"><input type="checkbox" id="updAuto" ${autoOn() ? 'checked' : ''}> ${T.auto()}</label>`;
 function bindCommon(gh){
-  const g = document.getElementById('updGh'); if (g) g.onclick = () => download(gh);
+  const g = document.getElementById('updGh'); if (g) g.onclick = () => openExternal(gh);
   const a = document.getElementById('updAuto'); if (a) a.onchange = () => LS('ritmagi_upd_auto', a.checked ? '1' : '0');
 }
 function bindAgain(){ const b = document.getElementById('updAgain'); if (b) b.onclick = () => check(true); }
